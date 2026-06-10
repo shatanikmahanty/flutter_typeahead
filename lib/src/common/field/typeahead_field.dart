@@ -46,6 +46,7 @@ abstract class RawTypeAheadField<T> extends StatefulWidget {
     this.constraints,
     this.constrainWidth = true,
     this.offset,
+    this.floaterAlignment,
   });
 
   /// Builds the text field that will be used to search for the suggestions.
@@ -141,6 +142,9 @@ abstract class RawTypeAheadField<T> extends StatefulWidget {
   /// {@macro flutter_typeahead.SuggestionsSearch.debounce}
   final Duration? debounceDuration;
 
+  /// {@macro flutter_typeahead.floater.floaterAlignment}
+  final Alignment? floaterAlignment;
+
   @override
   State<RawTypeAheadField<T>> createState() => _RawTypeAheadFieldState<T>();
 }
@@ -199,6 +203,7 @@ class _RawTypeAheadFieldState<T> extends State<RawTypeAheadField<T>> {
       constraints: widget.constraints,
       constrainWidth: widget.constrainWidth,
       offset: widget.offset,
+      floaterAlignment: widget.floaterAlignment,
       scrollController: widget.scrollController,
       decorationBuilder: (context, child) => TextFieldTapRegion(
         child: SuggestionsSearch<T>(

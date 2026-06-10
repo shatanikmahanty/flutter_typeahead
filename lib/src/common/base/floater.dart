@@ -244,6 +244,7 @@ class Floater extends StatefulWidget {
     this.autoFlip = false,
     this.autoFlipHeight = 100,
     this.visible = true,
+    this.floaterAlignment,
   });
 
   /// The widget below this widget in the tree.
@@ -276,6 +277,13 @@ class Floater extends StatefulWidget {
   /// The floater will try to open in this direction.
   /// This also defines how much space the floater has to grow.
   final AxisDirection direction;
+
+  ///{@template flutter_typeahead.floater.floaterAlignment}
+  /// The desired alignment of the floater within the available space.
+  ///
+  /// If null, the alignment will be determined by the [direction] and [anchor].
+  ///{@endtemplate}
+  final Alignment? floaterAlignment;
 
   /// Whether the floater should automatically flip direction if there's not enough space.
   ///
@@ -652,6 +660,7 @@ class _FloaterState extends State<Floater> with WidgetsBindingObserver {
 
           final floaterSize = floaterRect.size;
           final floaterOffset = floaterRect.topLeft - offset;
+          final floaterAlignment = widget.floaterAlignment;
 
           final overlayWidth = overlaySize.width;
           final overlayHeight = overlaySize.height;
@@ -670,12 +679,12 @@ class _FloaterState extends State<Floater> with WidgetsBindingObserver {
               child: MediaQuery.removePadding(
                 context: context,
                 child: Align(
-                  alignment: switch (direction) {
+                  alignment: floaterAlignment ?? (switch (direction) {
                     AxisDirection.down => Alignment.topLeft,
                     AxisDirection.up => Alignment.bottomLeft,
                     AxisDirection.left => Alignment.topRight,
                     AxisDirection.right => Alignment.topLeft,
-                  },
+                  }),
                   child: ConstrainedBox(
                     constraints: BoxConstraints(
                       maxWidth: floaterSize.width,
