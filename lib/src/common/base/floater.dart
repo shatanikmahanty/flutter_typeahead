@@ -244,7 +244,6 @@ class Floater extends StatefulWidget {
     this.autoFlip = false,
     this.autoFlipHeight = 100,
     this.visible = true,
-    this.floaterAlignment,
   });
 
   /// The widget below this widget in the tree.
@@ -277,13 +276,6 @@ class Floater extends StatefulWidget {
   /// The floater will try to open in this direction.
   /// This also defines how much space the floater has to grow.
   final AxisDirection direction;
-
-  ///{@template flutter_typeahead.floater.floaterAlignment}
-  /// The desired alignment of the floater within the available space.
-  ///
-  /// If null, the alignment will be determined by the [direction] and [anchor].
-  ///{@endtemplate}
-  final Alignment? floaterAlignment;
 
   /// Whether the floater should automatically flip direction if there's not enough space.
   ///
@@ -551,13 +543,13 @@ class _FloaterState extends State<Floater> with WidgetsBindingObserver {
             top: padding.top,
             bottom: padding.bottom,
             left: padding.left,
-            right: padding.right,
+            // right: padding.right,
           ),
         AxisDirection.up => EdgeInsets.only(
             bottom: padding.top,
             top: padding.bottom,
             left: padding.left,
-            right: padding.right,
+            // right: padding.right,
           ),
         AxisDirection.left => EdgeInsets.only(
             right: padding.top,
@@ -660,7 +652,6 @@ class _FloaterState extends State<Floater> with WidgetsBindingObserver {
 
           final floaterSize = floaterRect.size;
           final floaterOffset = floaterRect.topLeft - offset;
-          final floaterAlignment = widget.floaterAlignment;
 
           final overlayWidth = overlaySize.width;
           final overlayHeight = overlaySize.height;
@@ -679,7 +670,7 @@ class _FloaterState extends State<Floater> with WidgetsBindingObserver {
               child: MediaQuery.removePadding(
                 context: context,
                 child: Align(
-                  alignment: floaterAlignment ?? (switch (direction) {
+                  alignment: (switch (direction) {
                     AxisDirection.down => Alignment.topLeft,
                     AxisDirection.up => Alignment.bottomLeft,
                     AxisDirection.left => Alignment.topRight,

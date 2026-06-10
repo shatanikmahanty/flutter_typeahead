@@ -43,7 +43,6 @@ class TypeAheadField<T> extends RawTypeAheadField<T> {
     super.constraints,
     super.constrainWidth,
     super.offset,
-    super.floaterAlignment,
   }) : super(
           builder: builder ?? TypeAheadMaterialDefaults.builder,
           errorBuilder: errorBuilder ?? TypeAheadMaterialDefaults.errorBuilder,

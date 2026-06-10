@@ -33,7 +33,6 @@ class SuggestionsField<T> extends StatefulWidget {
     this.decorationBuilder,
     this.transitionBuilder,
     this.animationDuration,
-    this.floaterAlignment,
   });
 
   /// {@macro flutter_typeahead.SuggestionsBox.controller}
@@ -160,9 +159,6 @@ class SuggestionsField<T> extends StatefulWidget {
   /// {@macro flutter_typeahead.SuggestionsBox.animationDuration}
   final Duration? animationDuration;
 
-  /// {@macro flutter_typeahead.floater.floaterAlignment}
-  final Alignment? floaterAlignment;
-
   @override
   State<SuggestionsField<T>> createState() => _SuggestionsFieldState<T>();
 }
@@ -232,7 +228,6 @@ class _SuggestionsFieldState<T> extends State<SuggestionsField<T>> {
           right: widget.constrainWidth,
           bottom: false,
         ),
-          floaterAlignment: widget.floaterAlignment,
         autoFlip: widget.autoFlipDirection,
         autoFlipHeight: widget.autoFlipMinHeight,
         builder: (context) {

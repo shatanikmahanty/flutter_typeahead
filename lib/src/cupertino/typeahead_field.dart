@@ -43,7 +43,6 @@ class CupertinoTypeAheadField<T> extends RawTypeAheadField<T> {
     super.constraints,
     super.constrainWidth,
     super.offset,
-    super.floaterAlignment,
   }) : super(
           builder: builder ?? TypeAheadCupertinoDefaults.builder,
           errorBuilder: errorBuilder ?? TypeAheadCupertinoDefaults.errorBuilder,
